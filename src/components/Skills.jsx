@@ -14,7 +14,16 @@ const Skills = () => {
   useEffect(() => {
     const observedSection = sectionRef.current;
 
-    const observer = new IntersectionObserver(
+    if (
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ||
+      !observedSection ||
+      typeof window.IntersectionObserver === 'undefined'
+    ) {
+      setIsVisible(true);
+      return undefined;
+    }
+
+    const observer = new window.IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
@@ -22,44 +31,64 @@ const Skills = () => {
       },
       { threshold: 0.3 }
     );
-    
-    if (observedSection) {
-      observer.observe(observedSection);
-    }
-    
+
+    observer.observe(observedSection);
+
     return () => {
-      if (observedSection) {
-        observer.unobserve(observedSection);
-      }
+      observer.disconnect();
     };
   }, []);
-  
+
   useEffect(() => {
-    if (isVisible) {
-      const duration = 2000; // ms
+    if (!isVisible) {
+      return undefined;
+    }
+
+    const finalCounts = {
+      leetcode: 1500,
+      hackathons: 2,
+      certifications: 4,
+      openSource: 1
+    };
+
+    const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let timer;
+
+    if (motionPreference?.matches) {
+      setCounts(finalCounts);
+    } else {
+      const duration = 2000;
       const steps = 60;
-      const incrementLeetcode = 1500 / steps;
-      const incrementHackathons = 2 / steps;
-      const incrementCertifications = 4 / steps;
-      const incrementOpenSource = 1 / steps;
-      
       let currentStep = 0;
-      const timer = setInterval(() => {
+      timer = setInterval(() => {
         currentStep += 1;
+        const progress = currentStep / steps;
         setCounts({
-          leetcode: Math.min(1500, Math.round(incrementLeetcode * currentStep)),
-          hackathons: Math.min(2, Math.round(incrementHackathons * currentStep)),
-          certifications: Math.min(4, Math.round(incrementCertifications * currentStep)),
-          openSource: Math.min(1, Math.round(incrementOpenSource * currentStep))
+          leetcode: Math.round(finalCounts.leetcode * progress),
+          hackathons: Math.round(finalCounts.hackathons * progress),
+          certifications: Math.round(finalCounts.certifications * progress),
+          openSource: Math.round(finalCounts.openSource * progress)
         });
-        
+
         if (currentStep >= steps) {
           clearInterval(timer);
         }
       }, duration / steps);
-      
-      return () => clearInterval(timer);
     }
+
+    const handleMotionChange = (event) => {
+      if (event.matches) {
+        clearInterval(timer);
+        setCounts(finalCounts);
+      }
+    };
+
+    motionPreference?.addEventListener?.('change', handleMotionChange);
+
+    return () => {
+      clearInterval(timer);
+      motionPreference?.removeEventListener?.('change', handleMotionChange);
+    };
   }, [isVisible]);
   
   const skills = [
@@ -111,7 +140,7 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="section" ref={sectionRef}>
+    <section id="skills" className={`section ${isVisible ? 'is-visible' : ''}`} ref={sectionRef}>
       <div className="container">
         <h2 className="section-title">Skills & Achievements</h2>
         <div className="skills-grid">
@@ -121,14 +150,19 @@ const Skills = () => {
               {skillCategory.items.map((skill, idx) => (
                 <div key={idx} className="skill-item">
                   <div className="skill-icon">
-                    <i className={skill.icon}></i>
+                    <i className={skill.icon} aria-hidden="true"></i>
                   </div>
                   <div className="skill-content">
                     <span className="skill-name">{skill.name}</span>
                     <div className="skill-bar">
-                      <div 
-                        className="skill-progress" 
-                        style={{ width: `${skill.level}%` }}
+                      <div
+                        className="skill-progress"
+                        role="progressbar"
+                        aria-label={`${skill.name} proficiency`}
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow={skill.level}
+                        style={{ '--skill-level': skill.level / 100 }}
                       ></div>
                     </div>
                   </div>
@@ -138,52 +172,70 @@ const Skills = () => {
           ))}
         </div>
         
-        <div className="achievements">
-          <h3 className="section-title" style={{ fontSize: '2rem', marginBottom: '20px' }}>Resume Highlights</h3>
+        <div className="achievements" id="achievements">
+          <h3 className="section-title achievements-title">Resume Highlights</h3>
           <div className="achievements-grid">
-            <div className="achievement-item">
+            <a
+              className="achievement-item achievement-item-link"
+              href="https://leetcode.com/u/shivapasham55/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View LeetCode profile: 300 or more problems solved"
+            >
               <div className="achievement-icon">
                 <img
                   className="leetcode-logo"
                   src="https://cdn.simpleicons.org/leetcode/F89F1B"
-                  alt="LeetCode"
+                  alt=""
                 />
               </div>
               <div className="achievement-number">300+</div>
               <div className="achievement-label">Problems Solved</div>
-            </div>
-            <div className="achievement-item">
+            </a>
+            <a
+              className="achievement-item achievement-item-link"
+              href="https://leetcode.com/u/shivapasham55/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View LeetCode profile: rating"
+            >
               <div className="achievement-icon">
                 <img
                   className="leetcode-logo"
                   src="https://cdn.simpleicons.org/leetcode/F89F1B"
-                  alt="LeetCode"
+                  alt=""
                 />
               </div>
               <div className="achievement-number">{counts.leetcode}+</div>
               <div className="achievement-label">LeetCode Rating</div>
-            </div>
+            </a>
             <div className="achievement-item">
               <div className="achievement-icon">
-                <i className="fas fa-trophy"></i>
+                <i className="fas fa-trophy" aria-hidden="true"></i>
               </div>
               <div className="achievement-number">{counts.hackathons}</div>
               <div className="achievement-label">Hackathons Participated</div>
             </div>
             <div className="achievement-item">
               <div className="achievement-icon">
-                <i className="fas fa-certificate"></i>
+                <i className="fas fa-certificate" aria-hidden="true"></i>
               </div>
               <div className="achievement-number">{counts.certifications}</div>
               <div className="achievement-label">Certifications</div>
             </div>
-            <div className="achievement-item">
+            <a
+              className="achievement-item achievement-item-link"
+              href="https://github.com/BroadleafCommerce/BroadleafCommerce/issues/3114"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View the open-source contribution on GitHub"
+            >
               <div className="achievement-icon">
-                <i className="fas fa-code-branch"></i>
+                <i className="fas fa-code-branch" aria-hidden="true"></i>
               </div>
               <div className="achievement-number">{counts.openSource}</div>
               <div className="achievement-label">Open Source Contributions</div>
-            </div>
+            </a>
           </div>
         </div>
       </div>

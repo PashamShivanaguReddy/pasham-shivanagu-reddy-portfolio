@@ -3,6 +3,16 @@ import React from 'react';
 const Experience = () => {
   const experienceItems = [
     {
+      title: 'Intern',
+      company: 'Samyama.ai',
+      meta: 'Onsite | Dec 1, 2026 – Present',
+      badge: 'Current',
+      current: true,
+      logo: '/samyama-logo.webp',
+      companyLink: 'https://samyama.ai/',
+      points: []
+    },
+    {
       title: 'Open Source Contributor',
       company: 'Broadleaf Commerce',
       meta: 'Java, Spring, Hibernate, JPA, Maven | Apr 2026',
@@ -33,7 +43,10 @@ const Experience = () => {
         <h2 className="section-title">Experience</h2>
         <div className="projects-grid experience-grid">
           {experienceItems.map((item) => (
-            <article key={item.title} className="project-card experience-card">
+            <article
+              key={item.title}
+              className={`project-card experience-card ${item.current ? 'experience-card-current' : ''}`}
+            >
               <div className="project-header">
                 <h3>{item.title}</h3>
                 {item.badgeLink ? (
@@ -44,13 +57,28 @@ const Experience = () => {
                   <span className="project-year">{item.badge}</span>
                 )}
               </div>
-              <p className="experience-company">{item.company}</p>
+              <div className="experience-company-row">
+                {item.logo && (
+                  <a
+                    className="experience-logo-link"
+                    href={item.companyLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.company} website`}
+                  >
+                    <img src={item.logo} alt="" className="experience-logo" />
+                  </a>
+                )}
+                <p className="experience-company">{item.company}</p>
+              </div>
               <p className="project-description">{item.meta}</p>
-              <ul className="experience-list">
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              {item.points.length > 0 && (
+                <ul className="experience-list">
+                  {item.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              )}
             </article>
           ))}
         </div>

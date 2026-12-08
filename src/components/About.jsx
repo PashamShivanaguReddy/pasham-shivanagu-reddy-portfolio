@@ -38,6 +38,9 @@ const About = () => {
                 <p>Sree Dattha Institute of Engineering and Science, Hyderabad, Telangana</p>
                 <p>2023 - Present</p>
                 <p>CGPA: 8.54</p>
+                <a className="education-card-link" href="#contact">
+                  Let&apos;s connect <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
               </div>
             </div>
           </div>
