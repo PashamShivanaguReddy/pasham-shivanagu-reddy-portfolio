@@ -57,6 +57,24 @@ const Projects = () => {
       technologies: ["React", "JavaScript", "CSS"],
       link: "https://calendar-app-sage-gamma.vercel.app/",
       linkLabel: "Live Demo",
+    },
+    {
+      id: 7,
+      title: "ATM Cash Flow Optimization Platform",
+      year: "Sep 2026 – Oct 2026",
+      description: "An intelligent ATM cash-flow platform combining microservices and machine-learning services to predict cash demand and recommend replenishment.",
+      technologies: ["Java", "Spring Boot", "Microservices", "Python", "ML/AI", "React.js", "PostgreSQL", "JWT", "RBAC", "Docker"],
+      highlights: [
+        "Architected and developed 14+ Spring Boot microservices for authentication, banking, ATM operations, transactions, cash inventory, replenishment, and API Gateway using RESTful APIs.",
+        "Designed and implemented PostgreSQL database architecture, including schemas, entity relationships, JPA repositories, transaction management, data initialization, and consistency mechanisms.",
+        "Integrated Python-based ML/AI services with Spring Boot APIs to enable ATM cash-demand prediction, cash flow analysis, and intelligent replenishment recommendations.",
+        "Implemented JWT-based authentication and Role-Based Access Control (RBAC) to secure APIs and enforce role-specific permissions across application services.",
+        "Integrated the React.js frontend with backend microservices, coordinating API contracts, request/response handling, authentication flows, and cross-service data consistency.",
+        "Containerized application services using Docker and Docker Compose, configuring service communication, environment variables, dependencies, and health checks.",
+        "Performed end-to-end integration testing and deployment validation, troubleshooting API integration failures, service connectivity, authentication issues, and database inconsistencies."
+      ],
+      link: "https://github.com/PashamShivanaguReddy/ATM",
+      linkLabel: "Source Code"
     }
   ];
 
@@ -66,7 +84,7 @@ const Projects = () => {
         <h2 className="section-title">My Projects</h2>
         <div className="projects-grid">
           {projects.map((project) => (
-            <div 
+            <article
               key={project.id} 
               className="project-card"
             >
@@ -75,6 +93,13 @@ const Projects = () => {
                 <span className="project-year">{project.year}</span>
               </div>
               <p className="project-description">{project.description}</p>
+              {project.highlights && (
+                <ul className="project-highlights">
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              )}
               <div className="project-technologies">
                 {project.technologies.map((tech, index) => (
                   <span key={index} className="tech-tag">{tech}</span>
@@ -82,12 +107,12 @@ const Projects = () => {
               </div>
               {project.link ? (
                 <a href={project.link} className="project-link" target="_blank" rel="noopener noreferrer">
-                  {project.linkLabel || 'View Project'} <i className="fas fa-arrow-right"></i>
+                  {project.linkLabel || 'View Project'} <i className="fas fa-arrow-right" aria-hidden="true"></i>
                 </a>
               ) : (
                 <span className="project-link" aria-disabled="true">Details coming soon</span>
               )}
-            </div>
+            </article>
           ))}
         </div>
       </div>

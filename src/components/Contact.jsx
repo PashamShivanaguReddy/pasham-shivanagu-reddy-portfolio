@@ -31,22 +31,22 @@ const Contact = () => {
         
         <div className="contact-content">
           <div className="contact-info">
-            <div className="contact-item">
-              <i className="fas fa-phone"></i>
+            <a className="contact-item contact-item-link" href="tel:+917981487677">
+              <i className="fas fa-phone" aria-hidden="true"></i>
               <div>
                 <h3>Phone</h3>
                 <p>+91 7981487677</p>
               </div>
-            </div>
-            <div className="contact-item">
-              <i className="fas fa-envelope"></i>
+            </a>
+            <a className="contact-item contact-item-link" href={`mailto:${contactEmail}`}>
+              <i className="fas fa-envelope" aria-hidden="true"></i>
               <div>
                 <h3>Email</h3>
                 <p>{contactEmail}</p>
               </div>
-            </div>
+            </a>
             <div className="contact-item">
-              <i className="fas fa-map-marker-alt"></i>
+              <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
               <div>
                 <h3>Location</h3>
                 <p>Hyderabad, Telangana, 501510</p>
@@ -74,27 +74,35 @@ const Contact = () => {
           
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="form-group">
+              <label className="form-label" htmlFor="contact-name">Your name</label>
               <input
                 type="text"
+                id="contact-name"
                 name="name"
                 placeholder="Your Name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 required
               />
             </div>
             <div className="form-group">
+              <label className="form-label" htmlFor="contact-email">Your email</label>
               <input
                 type="email"
+                id="contact-email"
                 name="email"
                 placeholder="Your Email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 required
               />
             </div>
             <div className="form-group">
+              <label className="form-label" htmlFor="contact-message">Your message</label>
               <textarea
+                id="contact-message"
                 name="message"
                 placeholder="Your Message"
                 value={formData.message}
